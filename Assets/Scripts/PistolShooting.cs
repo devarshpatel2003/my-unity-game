@@ -47,6 +47,11 @@ public class PistolShooting : MonoBehaviour
 
         UpdateAmmoUI();
 
+        if (crosshairController == null)
+        {
+            crosshairController = FindFirstObjectByType<CrosshairController>();
+        }
+
         //if (crosshairController != null)
         //{
         //    crosshairController.OnShoot();
