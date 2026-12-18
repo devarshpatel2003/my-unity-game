@@ -47,8 +47,6 @@ public class AutomaticDoor : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Player entered Door Trigger!");
-
         if (other.CompareTag("Player"))
         {
             playerNearby = true;

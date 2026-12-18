@@ -133,14 +133,12 @@ public class PistolShooting : MonoBehaviour
         UpdateAmmoUI();
 
         ScoreManager.instance.AddShot();
-        Debug.Log("SHOOT METHOD CALLED");
 
         muzzleFlash.SetActive(true);
         StartCoroutine(HideMuzzleFlash());
 
         mouseLook.ApplyRecoil(recoilAmount);
         //crosshairController.OnShoot();
-        Debug.Log("Crosshair Controller: " + crosshairController);
 
         if(crosshairController != null)
         {
@@ -153,7 +151,6 @@ public class PistolShooting : MonoBehaviour
 
         //currentWeaponRecoil += weaponRecoilDistance;
         currentWeaponRecoil = Mathf.Clamp(currentWeaponRecoil + weaponRecoilDistance, 0f, maxWeaponRecoil);
-        Debug.Log("Weapon Recoil: " + currentWeaponRecoil);
 
         Ray ray = playerCamera.ViewportPointToRay(
             new Vector3(0.5f, 0.5f, 0f));
@@ -179,16 +176,7 @@ public class PistolShooting : MonoBehaviour
                 hitAudioSource.PlayOneShot(hitSound);
                 hitMarker.SetActive(true);
                 StartCoroutine(HideHitMarker());
-                Debug.Log("Target destroyed: " + hit.collider.name);
             }
-            else
-            {
-                Debug.Log("Hit: " + hit.collider.name);
-            }
-        }
-        else
-        {
-            Debug.Log("Miss");
         }
     }
 

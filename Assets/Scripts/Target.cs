@@ -20,7 +20,6 @@ public class Target : MonoBehaviour
         if (targetRenderer == null)
         {
             targetRenderer = GetComponent<Renderer>();
-            Debug.Log(gameObject.name + " Renderer: " + targetRenderer);
         }
 
         originalColor = targetRenderer.material.color;
@@ -35,8 +34,6 @@ public class Target : MonoBehaviour
         ScoreManager.instance.AddScore(10);
 
         StartCoroutine(FlashTarget());
-
-        Debug.Log("Target Health: " + health);
 
         if (health <= 0)
         {
